@@ -48,7 +48,8 @@ export const buildHierarchy = (frames: FrameView[]): TreemapNode => {
         separator: frame.text!.config.custom.separator,
       }))
       .forEach(({ label, value, group, separator }, index) => {
-        const path = label.endsWith(separator) ? label.slice(0, label.length - separator.length) : label;
+        // The separator is unset by default, and endsWith(undefined) matches labels ending in "undefined".
+        const path = separator && label.endsWith(separator) ? label.slice(0, label.length - separator.length) : label;
 
         const prefix = [frame.name ?? ''];
 
