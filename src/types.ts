@@ -9,6 +9,10 @@ export interface TreemapOptions {
   colorByField: string;
   labelFields: string[];
   groupByField: string;
+  // Panels saved before these options existed don't have them.
+  minTileSize?: number;
+  fitLabels?: boolean;
+  showValues?: boolean;
 }
 
 export interface TreemapFieldConfig {

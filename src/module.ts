@@ -43,6 +43,26 @@ export const plugin =
             ],
           },
         })
+        .addSliderInput({
+          path: 'minTileSize',
+          name: 'Minimum tile size',
+          description:
+            'Make small tiles about as large as a square with this side, in pixels. Tiles above the minimum stay in proportion to each other. Set to 0 to size all tiles strictly by value.',
+          defaultValue: 0,
+          settings: { min: 0, max: 160, step: 5 },
+        })
+        .addBooleanSwitch({
+          path: 'fitLabels',
+          name: 'Fit labels',
+          description: "Shrink or shorten labels that don't fit their tile, instead of hiding them.",
+          defaultValue: false,
+        })
+        .addBooleanSwitch({
+          path: 'showValues',
+          name: 'Show values',
+          description: 'Show the value below the label on tiles with enough room.',
+          defaultValue: false,
+        })
         .addCustomEditor({
           id: 'textField',
           path: 'textField',
