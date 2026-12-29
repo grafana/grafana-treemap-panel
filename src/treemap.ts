@@ -48,6 +48,11 @@ export const buildHierarchy = (frames: FrameView[]): TreemapNode => {
         separator: frame.text!.config.custom.separator,
       }))
       .forEach(({ label, value, group, separator }, index) => {
+        // Merged queries can leave rows without a label, and there's nothing to call those tiles.
+        if (label === null || label === undefined) {
+          return;
+        }
+
         const path = label.endsWith(separator) ? label.slice(0, label.length - separator.length) : label;
 
         const prefix = [frame.name ?? ''];
