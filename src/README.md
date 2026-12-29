@@ -26,6 +26,9 @@ The treemap options control the display of the data.
 | Option             | Description                          |
 |--------------------|--------------------------------------|
 | Tiling algorithm | Determines where to make each split. |
+| Minimum tile size | Makes small tiles about as large as a square with this side, in pixels. Tiles above the minimum stay in proportion to each other. The default, 0, sizes all tiles strictly by value. |
+| Fit labels | Shrinks or shortens labels that don't fit their tile, instead of hiding them. Off by default. |
+| Show values | Shows the value below the label on tiles with enough room. Off by default. |
 | Separator | Set this value to a non-empty string to create a hierarchy as defined by the path defined by the separator. |
 
 ### Dimensions

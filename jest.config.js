@@ -3,11 +3,17 @@
 process.env.TZ = 'UTC';
 
 const { createSourcePath, createSourceFilterConfig } = require('./scripts/utils/coverage');
+const { grafanaESModules, nodeModulesToTransform } = require('./.config/jest/utils');
 
 module.exports = {
   // Jest configuration provided by Grafana scaffolding
   ...require('./.config/jest.config'),
-  
+
+  // d3 and its dependencies are only published as ES modules, so Jest has to transform them.
+  transformIgnorePatterns: [
+    nodeModulesToTransform([...grafanaESModules, 'd3-[a-z-]+', 'delaunator', 'internmap', 'robust-predicates']),
+  ],
+
   // Enable coverage with V8 provider for monocart reports
   collectCoverage: true,
   coverageProvider: 'v8',

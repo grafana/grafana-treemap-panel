@@ -4,7 +4,7 @@ import { getFormattedDisplayValue, PanelWizard } from './grafana-plugin-support/
 import React, { MouseEvent, useState } from 'react';
 import { FrameView, TreemapOptions } from 'types';
 import { ContextMenu, MenuGroup } from './ContextMenu';
-import { buildHierarchy, buildLayout } from './treemap';
+import { buildHierarchy, buildLayout, HEADER_HEIGHT } from './treemap';
 import { TreemapTile } from './TreemapTile';
 
 interface Props extends PanelProps<TreemapOptions> {}
@@ -13,7 +13,7 @@ interface Props extends PanelProps<TreemapOptions> {}
  * TreemapPanel uses the treemap library from D3.js to draw a treemap in a panel.
  */
 export const TreemapPanel: React.FC<Props> = ({ options, data, width, height }) => {
-  const { tiling } = options;
+  const { tiling, minTileSize, fitLabels, showValues } = options;
 
   // State for context menu.
   const [contextMenuPos, setContextMenuPos] = useState({ x: 0, y: 0 });
@@ -65,7 +65,7 @@ export const TreemapPanel: React.FC<Props> = ({ options, data, width, height }) 
   }
 
   const hierarchy = buildHierarchy(frames);
-  const root = buildLayout(hierarchy, width, height, tiling);
+  const root = buildLayout(hierarchy, width, height, tiling, minTileSize);
 
   return (
     <>
@@ -136,6 +136,8 @@ export const TreemapPanel: React.FC<Props> = ({ options, data, width, height }) 
                 color={fillColor}
                 onClick={onClick}
                 opacity={1}
+                fitLabels={fitLabels}
+                showValue={showValues}
               />
             );
           }
@@ -152,6 +154,8 @@ export const TreemapPanel: React.FC<Props> = ({ options, data, width, height }) 
               labels={[]}
               color={theme.colors.text}
               opacity={0.05}
+              fitLabels={fitLabels}
+              textHeight={HEADER_HEIGHT}
             />
           );
         })}
